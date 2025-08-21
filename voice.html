@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Voice Interface</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            max-width: 800px;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        button {
+            padding: 10px 18px;
+            margin: 6px 4px;
+            font-size: 14px;
+        }
+
+        #transcript,
+        #ttsText {
+            width: 100%;
+            padding: 10px;
+        }
+
+        #logs {
+            background: #111;
+            color: #eee;
+            padding: 10px;
+            height: 140px;
+            overflow: auto;
+            font-size: 12px;
+        }
+
+        .row {
+            margin: 12px 0;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .pill {
+            display: inline-block;
+            background: #4caf50;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🎙️ Voice Interface</h1>
+    <p>Record Korean speech → STT → edit or send → TTS playback. All calls hit local services.</p>
+    <div id="errorBanner"
+        style="display:none;background:#b00020;color:#fff;padding:10px;border-radius:6px;margin-bottom:12px;font-size:14px;">
+    </div>
+
+    <div class="row">
+        <button id="recordBtn">Start Recording</button>
+        <span class="status" id="recStatus">idle</span>
+    </div>
+
+    <div class="row">
+        <label>Transcript (editable):</label>
+        <textarea id="transcript" rows="4" placeholder="Recorded text will appear here..."></textarea>
+        <div>
+            <label for="voiceSelect">Voice:</label>
+            <select id="voiceSelect">
+                <option value="">Loading voices...</option>
+            </select>
+            <button id="sendTTS">🔊 Synthesize (TTS)</button>
+        </div>
+        <audio id="ttsAudio" controls></audio>
+    </div>
+
+    <div class="row">
+        <label>Manual Text for TTS:</label>
+        <textarea id="ttsText" rows="3" placeholder="Type Korean text here..."></textarea>
+        <div>
+            <label for="voiceSelectManual">Voice:</label>
+            <select id="voiceSelectManual">
+                <option value="">Loading voices...</option>
+            </select>
+            <button id="manualTTS">🔊 TTS Manual Text</button>
+        </div>
+    </div>
+
+    <div class="row">
+        <h3>🎭 Voice Comparison</h3>
+        <p>Compare different voice samples side by side:</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin: 20px 0;">
+            <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px;">
+                <h4>📻 Your Recording</h4>
+                <p style="font-size: 12px; color: #666;">Your recorded voice (WebM format)</p>
+                <audio id="originalAudio" controls style="width: 100%;">
+                    <source src="" type="audio/webm">
+                    Your browser does not support the audio element.
+                </audio>
+                <div style="margin-top: 8px;">
+                    <button onclick="useLastRecording()" style="font-size: 12px;">Use Last Recording</button>
+                    <button onclick="loadSample('greeting', 'originalAudio')" style="font-size: 12px;">Demo
+                        Sample</button>
+                </div>
+            </div>
+
+            <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px;">
+                <h4>🤖 TTS Model (Tony Lee)</h4>
+                <p style="font-size: 12px; color: #666;">Trained TTS model voice</p>
+                <audio id="ttsModelAudio" controls style="width: 100%;">
+                    <source src="http://localhost:8208/api/voice/sample/tonylee_v22" type="audio/wav">
+                    Your browser does not support the audio element.
+                </audio>
+                <div style="margin-top: 8px;">
+                    <button onclick="loadSample('tonylee_v22', 'ttsModelAudio')" style="font-size: 12px;">v22
+                        Final</button>
+                    <button onclick="loadSample('tonylee_korean', 'ttsModelAudio')" style="font-size: 12px;">Korean
+                        v19</button>
+                </div>
+            </div>
+
+            <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px;">
+                <h4>🌍 gTTS Voice</h4>
+                <p style="font-size: 12px; color: #666;">Google Text-to-Speech</p>
+                <audio id="gttsAudio" controls style="width: 100%;">
+                    <source src="http://localhost:8208/api/voice/sample/english_test" type="audio/wav">
+                    Your browser does not support the audio element.
+                </audio>
+                <div style="margin-top: 8px;">
+                    <button onclick="generateGTTS()" style="font-size: 12px;">Generate gTTS</button>
+                    <button onclick="loadSample('english_test', 'gttsAudio')" style="font-size: 12px;">Test
+                        Sample</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin: 15px 0;">
+            <label>Comparison Text:</label>
+            <input id="comparisonText" value="안녕하세요, 저는 한국어를 배우고 있습니다" style="width: 70%; padding: 8px;">
+            <button onclick="runVoiceComparison()" style="padding: 8px 15px;">🎵 Compare All</button>
+        </div>
+
+        <div id="comparisonResults"
+            style="margin: 15px 0; padding: 10px; background: #f5f5f5; border-radius: 6px; display: none;">
+            <h4>Comparison Results:</h4>
+            <div id="comparisonStatus"></div>
+        </div>
+
+        <div id="visualizationSection" style="margin: 20px 0; display: none;">
+            <h4>🎵 Voice Analysis Visualization</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+                <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px;">
+                    <h5>Pitch Analysis</h5>
+                    <canvas id="pitchChart" width="400" height="200"></canvas>
+                </div>
+                <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px;">
+                    <h5>Spectral Features</h5>
+                    <canvas id="spectralChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0;">
+                <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px;">
+                    <h5>Voice Characteristics Scatter Plot</h5>
+                    <canvas id="scatterChart" width="400" height="200"></canvas>
+                </div>
+                <div style="border: 1px solid #ddd; padding: 15px; border-radius: 8px;">
+                    <h5>Energy & RMS</h5>
+                    <canvas id="energyChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+            <div style="margin: 15px 0;">
+                <button onclick="analyzeAllSamples()"
+                    style="padding: 10px 20px; background: #2196F3; color: white; border: none; border-radius: 4px;">
+                    📊 Analyze All Voice Samples
+                </button>
+                <button onclick="exportAnalysisData()"
+                    style="padding: 10px 20px; background: #4CAF50; color: white; border: none; border-radius: 4px; margin-left: 10px;">
+                    💾 Export Analysis Data
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <h3>Session Tag</h3>
+        <input id="userId" placeholder="user id" value="demo_user" />
+        <button id="saveSession">💾 Save Session</button>
+        <div id="saveResult"></div>
+    </div>
+
+    <div class="row">
+        <h3>Logs</h3>
+        <div id="logs"></div>
+    </div>
+
+    <script>
+        // ===== Diagnostic bootstrap =====
+        // This script adds verbose logging to help debug when buttons appear unresponsive.
+        (function () {
+            console.log('[voice] Script tag loaded');
+            window.addEventListener('error', e => {
+                const banner = document.getElementById('errorBanner');
+                if (banner) { banner.style.display = 'block'; banner.textContent = 'JS Error: ' + e.message; }
+                console.error('[voice] window error', e.error || e.message);
+            });
+        })();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('[voice] DOMContentLoaded');
+            initVoiceUI();
+        });
+
+        function initVoiceUI() {
+            const recordBtn = document.getElementById('recordBtn');
+            if (!recordBtn) { console.error('[voice] recordBtn not found'); return; }
+            console.log('[voice] Initializing handlers');
+
+            setupMainLogic();
+        }
+
+        function setupMainLogic() {
+            // Use proxy endpoints so single ngrok tunnel (frontend) suffices.
+            let audioApi = '/proxy/audio';
+            const backendApi = '/proxy/backend';
+            // Detect if proxy route exists; if missing (404) fall back to direct port locally.
+            (async function resolveAudioApi() {
+                try {
+                    const resp = await fetch(audioApi + '/health');
+                    if (resp.status === 200) { log('Proxy audio health OK'); return; }
+                    if (resp.status === 404) {
+                        log('Proxy audio route missing (404) – falling back to direct port 8205 (local only)');
+                        audioApi = window.location.origin.replace(':8206', ':8205');
+                        log('audioApi fallback -> ' + audioApi);
+                    } else {
+                        log('Proxy audio unexpected status ' + resp.status + ' (continuing)');
+                    }
+                } catch (e) {
+                    log('Proxy audio health check error: ' + e.message + ' – attempting direct fallback');
+                    audioApi = window.location.origin.replace(':8206', ':8205');
+                }
+            })();
+            // (Optional) still fetch config for debug
+            fetch('/config').then(r => r.json()).then(cfg => { console.log('Config (debug)', cfg); }).catch(() => { });
+            let mediaRecorder, chunks = [], recording = false;
+
+            function log(msg) { const el = document.getElementById('logs'); const t = document.createElement('div'); t.textContent = '[' + new Date().toLocaleTimeString() + '] ' + msg; el.appendChild(t); el.scrollTop = el.scrollHeight; }
+
+            function showError(msg) {
+                log('ERROR: ' + msg);
+                const b = document.getElementById('errorBanner');
+                b.textContent = msg;
+                b.style.display = 'block';
+            }
+
+            async function initMedia() {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    showError('MediaDevices API not available in this browser.');
+                    return;
+                }
+                try {
+                    const constraints = { audio: true };
+                    const stream = await navigator.mediaDevices.getUserMedia(constraints);
+                    // Mime type negotiation
+                    const preferred = [
+                        'audio/webm;codecs=opus',
+                        'audio/webm',
+                        'audio/mp4',
+                        'audio/ogg;codecs=opus'
+                    ];
+                    let chosen = '';
+                    for (const mt of preferred) {
+                        if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(mt)) { chosen = mt; break; }
+                    }
+                    if (!chosen) { chosen = undefined; log('Falling back to default MediaRecorder mimeType'); }
+                    mediaRecorder = new MediaRecorder(stream, chosen ? { mimeType: chosen } : undefined);
+                    log('MediaRecorder mimeType: ' + (mediaRecorder.mimeType || '(browser default)'));
+                    mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+                    mediaRecorder.onstop = onStopRecording;
+                } catch (e) {
+                    showError('Microphone access failed: ' + e.name + ' - ' + e.message + '. Ensure you allowed mic permission and are using HTTPS.');
+                    throw e;
+                }
+            }
+
+            async function start() {
+                if (!mediaRecorder) {
+                    await initMedia();
+                }
+                if (!mediaRecorder) {
+                    showError('Recorder not initialized.');
+                    return;
+                }
+                chunks = [];
+                try {
+                    mediaRecorder.start();
+                } catch (e) {
+                    showError('Failed to start recording: ' + e.message);
+                    return;
+                }
+                recording = true;
+                document.getElementById('recordBtn').textContent = 'Stop Recording';
+                document.getElementById('recStatus').textContent = 'recording';
+                log('Recording started');
+            }
+
+            function stop() {
+                if (mediaRecorder && recording) { mediaRecorder.stop(); recording = false; }
+                document.getElementById('recordBtn').textContent = 'Start Recording';
+                document.getElementById('recStatus').textContent = 'processing';
+            }
+
+            async function onStopRecording() {
+                log('Recording stopped, sending to STT');
+                const effectiveType = (mediaRecorder && mediaRecorder.mimeType) ? mediaRecorder.mimeType : 'audio/webm';
+                const blob = new Blob(chunks, { type: effectiveType });
+
+                // Store the recording for voice comparison
+                lastRecordingBlob = blob;
+
+                const form = new FormData();
+                // Choose extension
+                let ext = 'webm';
+                if (effectiveType.includes('mp4')) ext = 'mp4'; else if (effectiveType.includes('ogg')) ext = 'ogg';
+                form.append('audio_file', blob, 'input.' + ext);
+                const cid = 'cid-' + Date.now().toString(36) + '-' + Math.random().toString(16).slice(2, 8);
+                log('STT request cid=' + cid + ' size=' + blob.size + ' bytes type=' + effectiveType);
+                // Quick health preflight (non-blocking)
+                fetch(`${audioApi}/health`).then(r => log('Audio health ' + r.status)).catch(() => log('Audio health unreachable'));
+                try {
+                    const r = await fetch(`${audioApi}/api/v1/stt`, { method: 'POST', body: form, headers: { 'X-Correlation-ID': cid } });
+                    let j;
+                    if (!r.ok) {
+                        let text; try { text = await r.text(); } catch (_) { text = '<no body>'; }
+                        throw new Error(`STT failed ${r.status} body=${text.slice(0, 180)}`);
+                    }
+                    try { j = await r.json(); } catch (e) { throw new Error('Invalid JSON from STT: ' + e.message); }
+                    document.getElementById('transcript').value = j.transcription || '';
+                    document.getElementById('recStatus').textContent = 'idle';
+                    log('STT success: ' + (j.transcription || ''));
+                    log('Recording stored for voice comparison');
+                } catch (e) { showError('STT error: ' + e.message + ' (cid=' + cid + ')'); document.getElementById('recStatus').textContent = 'error'; }
+            }
+
+            async function synthesize(text, voiceSelectId = 'voiceSelect') {
+                if (!text.trim()) { log('No text for TTS'); return; }
+
+                const voiceSelect = document.getElementById(voiceSelectId);
+                const selectedVoice = voiceSelect ? voiceSelect.value : '';
+
+                log(`Sending text to TTS with voice: ${selectedVoice || 'default'}`);
+
+                const requestBody = { text };
+                if (selectedVoice) {
+                    requestBody.voice = selectedVoice;
+                }
+
+                const r = await fetch(`${audioApi}/api/v1/tts`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (!r.ok) { log('TTS failed ' + r.status); return; }
+                const j = await r.json();
+                if (j.audio_url) {
+                    document.getElementById('ttsAudio').src = `${audioApi}${j.audio_url}`;
+                    document.getElementById('ttsAudio').play();
+                    log('TTS audio ready: ' + j.audio_url + (selectedVoice ? ` (voice: ${selectedVoice})` : ''));
+                } else {
+                    log('TTS response missing audio_url');
+                }
+            }
+
+            async function loadVoices() {
+                try {
+                    log('Loading available voices...');
+                    const r = await fetch(`${audioApi}/api/v1/tts/voices`);
+                    if (!r.ok) { log('Failed to load voices: ' + r.status); return; }
+
+                    const data = await r.json();
+                    const voices = data.voices || [];
+
+                    log(`Found ${voices.length} voices`);
+
+                    // Populate both voice select dropdowns
+                    const selects = ['voiceSelect', 'voiceSelectManual'];
+                    selects.forEach(selectId => {
+                        const select = document.getElementById(selectId);
+                        if (select) {
+                            select.innerHTML = '<option value="">Default Voice</option>';
+                            voices.forEach(voice => {
+                                const option = document.createElement('option');
+                                option.value = voice.id;
+                                option.textContent = voice.name || voice.id;
+                                select.appendChild(option);
+                            });
+                        }
+                    });
+
+                    if (voices.length > 0) {
+                        log(`Voice options loaded: ${voices.map(v => v.id).join(', ')}`);
+                    }
+                } catch (e) {
+                    log('Error loading voices: ' + e.message);
+                }
+            }
+
+            document.getElementById('recordBtn').addEventListener('click', () => recording ? stop() : start());
+            document.getElementById('sendTTS').addEventListener('click', () => synthesize(document.getElementById('transcript').value, 'voiceSelect'));
+            document.getElementById('manualTTS').addEventListener('click', () => synthesize(document.getElementById('ttsText').value, 'voiceSelectManual'));
+
+            // Save session -> backend analytics (if endpoints available)
+            async function saveSession() {
+                const payload = {
+                    user_id: document.getElementById('userId').value || 'demo_user',
+                    mode: 'conversation',
+                    duration_minutes: 0.5,
+                    questions_attempted: 1,
+                    questions_correct: 1,
+                    difficulty_level: 'beginner',
+                    topics_covered: ['voice'],
+                    mistakes: [],
+                    notes: 'voice quick session'
+                };
+                try {
+                    const r = await fetch(`${backendApi}/api/learning/session`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    const j = await r.json();
+                    document.getElementById('saveResult').textContent = j.status ? 'Saved: ' + j.session_id : JSON.stringify(j);
+                    log('Session saved');
+                } catch (e) { document.getElementById('saveResult').textContent = 'Save error'; log('Save error ' + e.message); }
+            }
+
+            document.getElementById('saveSession').addEventListener('click', saveSession);
+            console.log('[voice] Handlers attached');
+
+            // Voice comparison functions (moved inside setupMainLogic to access log function)
+            let lastRecordingBlob = null;
+
+            // Store the last recording for comparison
+            const originalOnStopRecording = onStopRecording;
+
+            window.useLastRecording = function () {
+                if (lastRecordingBlob) {
+                    const originalAudio = document.getElementById('originalAudio');
+                    const url = URL.createObjectURL(lastRecordingBlob);
+                    originalAudio.src = url;
+                    log('Using last recording for voice comparison');
+                } else {
+                    log('No recording available. Please record something first.');
+                }
+            };
+
+            window.loadSample = function (sampleType, audioElementId) {
+                const audioElement = document.getElementById(audioElementId);
+                const backendApi = 'http://localhost:8208';
+                const sampleUrl = `${backendApi}/api/voice/sample/${sampleType}`;
+
+                log(`Loading sample: ${sampleType} into ${audioElementId}`);
+
+                // Set the src directly instead of using innerHTML
+                audioElement.src = sampleUrl;
+                audioElement.load(); // Force reload of audio element
+
+                // Optional: auto-play after loading
+                audioElement.addEventListener('loadeddata', function () {
+                    log(`Sample ${sampleType} loaded successfully`);
+                }, { once: true });
+
+                audioElement.addEventListener('error', function (e) {
+                    log(`Error loading sample: ${sampleType} - ${e.message || 'Unknown error'}`);
+                }, { once: true });
+
+                audioElement.addEventListener('canplaythrough', function () {
+                    log(`Sample ${sampleType} ready to play`);
+                }, { once: true });
+            };
+
+            window.generateGTTS = async function () {
+                const text = document.getElementById('comparisonText').value || '안녕하세요';
+                log(`Generating gTTS for: ${text}`);
+
+                try {
+                    // Use the existing TTS API without specifying a voice (uses default/gTTS)
+                    const response = await fetch(`${audioApi}/api/v1/tts`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ text }) // Don't specify voice, use default
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data.audio_url) {
+                            const gttsAudio = document.getElementById('gttsAudio');
+                            gttsAudio.src = `${audioApi}${data.audio_url}`;
+                            log('gTTS generated and loaded');
+                        }
+                    } else {
+                        log('gTTS generation failed: ' + response.status);
+                    }
+                } catch (e) {
+                    log('gTTS generation error: ' + e.message);
+                }
+            };
+
+            window.runVoiceComparison = async function () {
+                const text = document.getElementById('comparisonText').value || '안녕하세요';
+                const results = document.getElementById('comparisonResults');
+                const status = document.getElementById('comparisonStatus');
+                const visualization = document.getElementById('visualizationSection');
+
+                results.style.display = 'block';
+                status.innerHTML = '🔄 Running voice comparison...';
+
+                log(`Starting voice comparison for text: ${text}`);
+
+                try {
+                    const backendApi = 'http://localhost:8208';
+                    const response = await fetch(`${backendApi}/api/voice/compare`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ text })
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        status.innerHTML = `
+                            ✅ Comparison ready for: "${data.text}"<br>
+                            <small>Use the audio players above to compare the three voice samples.</small>
+                        `;
+                        log('Voice comparison setup complete');
+
+                        // Show visualization section
+                        visualization.style.display = 'block';
+                    } else {
+                        status.innerHTML = '❌ Comparison failed: ' + response.status;
+                        log('Voice comparison failed: ' + response.status);
+                    }
+                } catch (e) {
+                    status.innerHTML = '❌ Comparison error: ' + e.message;
+                    log('Voice comparison error: ' + e.message);
+                }
+            };
+
+            let analysisCharts = {};
+
+            window.analyzeAllSamples = async function () {
+                const backendApi = 'http://localhost:8208';
+                log('🔍 Starting analysis of all voice samples...');
+
+                try {
+                    const response = await fetch(`${backendApi}/api/voice/compare-analysis`);
+                    if (!response.ok) {
+                        throw new Error(`Analysis failed: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    log(`Analysis complete for ${data.comparison.length} samples`);
+
+                    // Create visualizations
+                    createPitchChart(data.comparison);
+                    createSpectralChart(data.comparison);
+                    createScatterChart(data.comparison);
+                    createEnergyChart(data.comparison);
+
+                } catch (e) {
+                    log('Analysis error: ' + e.message);
+                }
+            };
+
+            function createPitchChart(comparisonData) {
+                const ctx = document.getElementById('pitchChart').getContext('2d');
+
+                // Destroy existing chart if it exists
+                if (analysisCharts.pitch) {
+                    analysisCharts.pitch.destroy();
+                }
+
+                const datasets = comparisonData.map((sample, index) => {
+                    const colors = ['#FF6384', '#36A2EB', '#FFCE56'];
+                    return {
+                        label: sample.name,
+                        data: sample.analysis.pitch.times.map((time, i) => ({
+                            x: time,
+                            y: sample.analysis.pitch.values[i]
+                        })),
+                        borderColor: colors[index % colors.length],
+                        backgroundColor: colors[index % colors.length] + '30',
+                        fill: false
+                    };
+                });
+
+                analysisCharts.pitch = new Chart(ctx, {
+                    type: 'line',
+                    data: { datasets },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            x: { title: { display: true, text: 'Time (s)' } },
+                            y: { title: { display: true, text: 'Pitch (Hz)' } }
+                        },
+                        plugins: {
+                            title: { display: true, text: 'Pitch Over Time' }
+                        }
+                    }
+                });
+            }
+
+            function createSpectralChart(comparisonData) {
+                const ctx = document.getElementById('spectralChart').getContext('2d');
+
+                if (analysisCharts.spectral) {
+                    analysisCharts.spectral.destroy();
+                }
+
+                const datasets = comparisonData.map((sample, index) => {
+                    const colors = ['#FF6384', '#36A2EB', '#FFCE56'];
+                    return {
+                        label: `${sample.name} - Centroids`,
+                        data: sample.analysis.spectral.time_axis.map((time, i) => ({
+                            x: time,
+                            y: sample.analysis.spectral.centroids[i]
+                        })),
+                        borderColor: colors[index % colors.length],
+                        backgroundColor: colors[index % colors.length] + '30',
+                        fill: false
+                    };
+                });
+
+                analysisCharts.spectral = new Chart(ctx, {
+                    type: 'line',
+                    data: { datasets },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            x: { title: { display: true, text: 'Time (s)' } },
+                            y: { title: { display: true, text: 'Spectral Centroid (Hz)' } }
+                        },
+                        plugins: {
+                            title: { display: true, text: 'Spectral Centroids' }
+                        }
+                    }
+                });
+            }
+
+            function createScatterChart(comparisonData) {
+                const ctx = document.getElementById('scatterChart').getContext('2d');
+
+                if (analysisCharts.scatter) {
+                    analysisCharts.scatter.destroy();
+                }
+
+                const datasets = comparisonData.map((sample, index) => {
+                    const colors = ['#FF6384', '#36A2EB', '#FFCE56'];
+                    return {
+                        label: sample.name,
+                        data: [{
+                            x: sample.analysis.pitch.mean,
+                            y: sample.analysis.spectral.centroids.reduce((a, b) => a + b, 0) / sample.analysis.spectral.centroids.length
+                        }],
+                        backgroundColor: colors[index % colors.length],
+                        pointRadius: 8
+                    };
+                });
+
+                analysisCharts.scatter = new Chart(ctx, {
+                    type: 'scatter',
+                    data: { datasets },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            x: { title: { display: true, text: 'Mean Pitch (Hz)' } },
+                            y: { title: { display: true, text: 'Mean Spectral Centroid (Hz)' } }
+                        },
+                        plugins: {
+                            title: { display: true, text: 'Voice Characteristics Comparison' }
+                        }
+                    }
+                });
+            }
+
+            function createEnergyChart(comparisonData) {
+                const ctx = document.getElementById('energyChart').getContext('2d');
+
+                if (analysisCharts.energy) {
+                    analysisCharts.energy.destroy();
+                }
+
+                const datasets = comparisonData.map((sample, index) => {
+                    const colors = ['#FF6384', '#36A2EB', '#FFCE56'];
+                    return {
+                        label: sample.name,
+                        data: sample.analysis.features.rms_energy.map((energy, i) => ({
+                            x: i * 0.02, // Approximate time step
+                            y: energy
+                        })),
+                        borderColor: colors[index % colors.length],
+                        backgroundColor: colors[index % colors.length] + '30',
+                        fill: false
+                    };
+                });
+
+                analysisCharts.energy = new Chart(ctx, {
+                    type: 'line',
+                    data: { datasets },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            x: { title: { display: true, text: 'Time (s)' } },
+                            y: { title: { display: true, text: 'RMS Energy' } }
+                        },
+                        plugins: {
+                            title: { display: true, text: 'Energy Over Time' }
+                        }
+                    }
+                });
+            }
+
+            window.exportAnalysisData = async function () {
+                try {
+                    const backendApi = 'http://localhost:8208';
+                    const response = await fetch(`${backendApi}/api/voice/compare-analysis`);
+                    if (response.ok) {
+                        const data = await response.json();
+
+                        // Create downloadable JSON file
+                        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `voice_analysis_${new Date().toISOString().slice(0, 10)}.json`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+
+                        log('Analysis data exported successfully');
+                    } else {
+                        log('Export failed: ' + response.status);
+                    }
+                } catch (e) {
+                    log('Export error: ' + e.message);
+                }
+            };
+        }
+    </script>
+</body>
+
+</html>
+</script>
+</body>
+
+</html>

@@ -368,10 +368,227 @@ docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/[colleague_name]_kore
 ## 🔄 Deployment Integration
 
 ### Model Export Process
-1. **Extract final checkpoint**
-2. **Convert to production format**
-3. **Deploy to Korean TTS stack**
-4. **Test with live integration**
+
+#### Reproducible Checkpoint-to-Model Export Script ⭐ **RECOMMENDED**
+
+**Copy the proven export script:**
+```bash
+# Copy the reliable export script to your training directory
+docker cp export_checkpoint_to_model.sh textymcspeechy-piper:/app/tts_dojo/[colleague_name]_korean_dojo/
+docker exec textymcspeechy-piper chmod +x /app/tts_dojo/[colleague_name]_korean_dojo/export_checkpoint_to_model.sh
+```
+
+**One-command export (handles all the complex configuration):**
+```bash
+# Usage: ./export_checkpoint_to_model.sh <checkpoint_path> <output_name>
+docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/[colleague_name]_korean_dojo && ./export_checkpoint_to_model.sh training_folder/lightning_logs/version_XX/checkpoints/epoch=YY-step=ZZZZ.ckpt [colleague_name]_vYY"
+```
+
+**Example - Export epoch 22 checkpoint:**
+```bash
+docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/[colleague_name]_korean_dojo && ./export_checkpoint_to_model.sh training_folder/lightning_logs/version_96/checkpoints/epoch=22-step=1840.ckpt [colleague_name]_v22"
+```
+
+**The script automatically handles:**
+- ✅ ONNX model export with timeout protection
+- ✅ Complete config file with phoneme_id_map from dataset
+- ✅ Model testing with Korean text  
+- ✅ Error handling and validation
+- ✅ File size reporting and usage examples
+
+**Find available checkpoints:**
+```bash
+# List all checkpoints
+docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/[colleague_name]_korean_dojo && find training_folder/lightning_logs/version_*/checkpoints/ -name '*.ckpt' | sort -V"
+
+# Get latest checkpoint  
+docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/[colleague_name]_korean_dojo && find training_folder/lightning_logs/version_*/checkpoints/ -name '*.ckpt' | sort -V | tail -1"
+```
+
+**Test exported models:**
+```bash
+# Korean text test
+docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/[colleague_name]_korean_dojo && echo '안녕하세요, 저는 [colleague_name]입니다.' | piper --model [colleague_name]_v22.onnx --output-file greeting.wav"
+
+# English text test  
+docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/[colleague_name]_korean_dojo && echo 'Hello, this is [colleague_name] speaking' | piper --model [colleague_name]_v22.onnx --output-file english.wav"
+
+# Long text test
+docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/[colleague_name]_korean_dojo && echo '안녕하세요, 저는 [colleague_name]입니다. 한국어 텍스트를 음성으로 변환하는 테스트입니다. 이 모델은 22번째 에포크에서 생성되었습니다.' | piper --model [colleague_name]_v22.onnx --output-file long_test.wav"
+```
+
+#### Legacy Manual Export Process
+```bash
+# Create comprehensive export script
+docker exec textymcspeechy-piper bash -c "cat > /app/tts_dojo/export_checkpoint.sh << 'EOF'
+#!/bin/bash
+
+# Reproducible Checkpoint-to-Model Export Script
+# Usage: ./export_checkpoint.sh <checkpoint_path> <output_name> [voice_name] [dataset_size] [language]
+
+CHECKPOINT_PATH=\$1
+OUTPUT_NAME=\$2
+VOICE_NAME=\${3:-\"korean_voice\"}
+DATASET_SIZE=\${4:-50}
+LANGUAGE=\${5:-\"ko\"}
+
+if [ -z \"\$CHECKPOINT_PATH\" ] || [ -z \"\$OUTPUT_NAME\" ]; then
+    echo \"Usage: \$0 <checkpoint_path> <output_name> [voice_name] [dataset_size] [language]\"
+    echo \"Example: \$0 training_folder/lightning_logs/version_10/checkpoints/epoch=19-step=1600.ckpt tonylee_test_model tonylee_korean 50 ko\"
+    exit 1
+fi
+
+# Extract epoch number from checkpoint filename
+EPOCH_NUM=\$(echo \$CHECKPOINT_PATH | grep -o 'epoch=[0-9]*' | cut -d'=' -f2)
+if [ -z \"\$EPOCH_NUM\" ]; then
+    EPOCH_NUM=0
+fi
+
+echo \"=== Exporting Checkpoint to ONNX Model ===\"
+echo \"Checkpoint: \$CHECKPOINT_PATH\"
+echo \"Output: \$OUTPUT_NAME.onnx\"
+echo \"Voice: \$VOICE_NAME\"
+echo \"Epoch: \$EPOCH_NUM\"
+echo \"Dataset Size: \$DATASET_SIZE\"
+echo \"Language: \$LANGUAGE\"
+echo
+
+# Step 1: Export ONNX model
+echo \"[1/3] Exporting ONNX model...\"
+python3 -m piper_train.export_onnx \$CHECKPOINT_PATH \$OUTPUT_NAME.onnx
+if [ \$? -ne 0 ]; then
+    echo \"ERROR: Failed to export ONNX model\"
+    exit 1
+fi
+
+# Step 2: Extract phoneme_id_map from config.json
+echo \"[2/3] Extracting phoneme mapping...\"
+if [ -f \"target_voice_dataset/config.json\" ]; then
+    PHONEME_MAP=\$(python3 -c \"
+import json
+with open('target_voice_dataset/config.json', 'r') as f:
+    config = json.load(f)
+    phoneme_map = config.get('phoneme_id_map', {})
+    print(json.dumps(phoneme_map))
+\")
+else
+    echo \"WARNING: config.json not found, using empty phoneme map\"
+    PHONEME_MAP=\"{}\"
+fi
+
+# Step 3: Create complete ONNX JSON config
+echo \"[3/3] Creating ONNX configuration...\"
+python3 -c \"
+import json
+
+# Language configurations
+languages = {
+    'ko': {
+        'code': 'ko_KR',
+        'family': 'ko',
+        'region': 'KR', 
+        'name_native': '한국어',
+        'name_english': 'Korean',
+        'country_english': 'South Korea'
+    },
+    'en': {
+        'code': 'en_US',
+        'family': 'en',
+        'region': 'US',
+        'name_native': 'English',
+        'name_english': 'English', 
+        'country_english': 'United States'
+    }
+}
+
+lang_config = languages.get('$LANGUAGE', languages['ko'])
+phoneme_map = $PHONEME_MAP
+
+config = {
+    'audio': {
+        'sample_rate': 22050
+    },
+    'dataset': '$VOICE_NAME',
+    'espeak': {
+        'voice': '$LANGUAGE'
+    },
+    'inference': {
+        'noise_scale': 0.667,
+        'length_scale': 1.0,
+        'noise_w': 0.8
+    },
+    'language': lang_config,
+    'model_type': 'vits',
+    'num_speakers': 1,
+    'num_symbols': 256,
+    'phoneme_id_map': phoneme_map,
+    'speaker_id_map': {},
+    'training': {
+        'epochs_trained': $EPOCH_NUM,
+        'dataset_size': $DATASET_SIZE
+    }
+}
+
+with open('$OUTPUT_NAME.onnx.json', 'w', encoding='utf-8') as f:
+    json.dump(config, f, indent=2, ensure_ascii=False)
+
+print('✅ Created $OUTPUT_NAME.onnx.json')
+\"
+
+echo
+echo \"=== Export Complete ===\"
+echo \"Files created:\"
+echo \"  - \$OUTPUT_NAME.onnx\"
+echo \"  - \$OUTPUT_NAME.onnx.json\"
+echo
+echo \"Test the model:\"
+echo \"  echo '안녕하세요!' | piper --model \$OUTPUT_NAME.onnx --output-file test.wav\"
+echo
+EOF"
+
+# Make script executable
+docker exec textymcspeechy-piper chmod +x /app/tts_dojo/export_checkpoint.sh
+```
+
+#### Export Usage Examples
+
+**Export intermediate checkpoint for testing:**
+```bash
+# Export epoch 19 checkpoint (good for testing)
+docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/tonylee_korean_dojo && ../export_checkpoint.sh training_folder/lightning_logs/version_13/checkpoints/epoch=19-step=1600.ckpt tonylee_test_model tonylee_korean 50 ko"
+```
+
+**Export final production model:**
+```bash
+# Export the final trained model (when training completes)
+docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/[colleague_name]_korean_dojo && LATEST_CHECKPOINT=\$(find training_folder/lightning_logs/version_*/checkpoints/ -name '*.ckpt' | sort -V | tail -1) && ../export_checkpoint.sh \$LATEST_CHECKPOINT [colleague_name]_korean_model [colleague_name]_korean 50 ko"
+```
+
+#### Model Testing
+
+**Test the exported model:**
+```bash
+# Simple test
+docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/tonylee_korean_dojo && echo '안녕하세요, 저는 토니 리입니다.' | piper --model tonylee_test_model.onnx --output-file test_greeting.wav"
+
+# Complex test with longer text
+docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/tonylee_korean_dojo && echo '오늘 날씨가 정말 좋네요. 한국어 텍스트를 음성으로 변환하는 테스트를 진행하고 있습니다.' | piper --model tonylee_test_model.onnx --output-file test_complex.wav"
+
+# Verify files were created
+docker exec textymcspeechy-piper bash -c "cd /app/tts_dojo/tonylee_korean_dojo && ls -la *.wav *.onnx*"
+```
+
+#### Copy Models to Host
+
+**Copy exported models to host for deployment:**
+```bash
+# Copy models to host
+docker cp textymcspeechy-piper:/app/tts_dojo/tonylee_korean_dojo/tonylee_test_model.onnx /home/hsyyu/repo/TextyMcSpeechy/exported_models/
+docker cp textymcspeechy-piper:/app/tts_dojo/tonylee_korean_dojo/tonylee_test_model.onnx.json /home/hsyyu/repo/TextyMcSpeechy/exported_models/
+
+# Create exported models directory if it doesn't exist
+mkdir -p /home/hsyyu/repo/TextyMcSpeechy/exported_models/
+```
 
 ### Integration Points
 - **Korean Platform**: `/home/hsyyu/repo/production/my-korean-platform/`
