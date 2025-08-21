@@ -1,0 +1,15 @@
+{
+  "speaker_id": "speaker_002_colleague",
+  "speaker_name": "colleague",
+  "recording_date": "2025-01-17",
+  "language": "ko",
+  "accent": "korean_standard",
+  "gender": "unknown",
+  "age_range": "adult",
+  "recording_setup": "web_interface",
+  "microphone": "browser_microphone",
+  "sample_rate": 22050,
+  "target_phrases": 50,
+  "recording_format": "webm_converted_to_wav",
+  "notes": "Recorded using integrated voice recording interface with 50 Korean TTS training phrases"
+}

@@ -1,0 +1,12 @@
+{
+  "timestamp": "20250820_150948",
+  "speaker_name": "my_korean_voice",
+  "phrase_number": "0020",
+  "korean_text": "이해했어요.",
+  "original_filename": "my_korean_voice_0020_20250820_150948.webm",
+  "wav_filename": "my_korean_voice_0020_20250820_150948.wav",
+  "webm_filepath": "/home/hsyyu/repo/TextyMcSpeechy/datasets/my_korean_voice/wavs/my_korean_voice_0020_20250820_150948.webm",
+  "wav_filepath": "/home/hsyyu/repo/TextyMcSpeechy/datasets/my_korean_voice/wavs/my_korean_voice_0020_20250820_150948.wav",
+  "conversion_status": "success",
+  "status": "uploaded"
+}

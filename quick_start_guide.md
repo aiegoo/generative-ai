@@ -76,3 +76,9 @@ To make a custom text to speech voice requires a custom dataset.   Building a cu
 6. If you set up a dataset as described in Part 1, you will be prompted to choose a dataset, the dataset will be pre-processed, and training will begin.
 
 7. Detailed instructions for using the TTS dojo training environment can be found [here](tts_dojo/TTS_dojo_guide.md).
+
+---
+
+## 📚 Further Reading
+For advanced CLI, troubleshooting, and production training workflows, see:
+- [TextyMcSpeechy Piper Training Guide](textymcspeech-piper-training-guide.md)

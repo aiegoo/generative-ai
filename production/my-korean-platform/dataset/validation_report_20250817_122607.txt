@@ -1,0 +1,18 @@
+Recording Quality Validation Report
+==================================
+Speaker: speaker_001_yourname
+Date: Sun Aug 17 12:26:07 PM KST 2025
+
+Summary:
+- Total files: 50
+- Valid files: 2
+- Invalid files: 48
+- Success rate: 4%
+- Total duration: 1.7 minutes
+- Average duration: 52.8s
+
+Issues:
+- Format issues: 0
+- Volume issues: 0
+- Missing files: 0
+- Extra files: 0

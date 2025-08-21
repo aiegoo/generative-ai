@@ -1,0 +1,42 @@
+{
+  "audio": {
+    "sample_rate": 22050,
+    "quality": "medium",
+    "channels": 1,
+    "bit_depth": 16
+  },
+  "dataset": {
+    "name": "korean_voice_gTTS",
+    "language": "ko",
+    "total_files": 0,
+    "total_duration": 0,
+    "source": "gTTS_generated"
+  },
+  "language": {
+    "code": "ko",
+    "family": "korean",
+    "region": "KR",
+    "name": "Korean"
+  },
+  "model": {
+    "type": "piper_vits",
+    "architecture": "single_speaker",
+    "version": "1.0.0",
+    "training_method": "gTTS_adaptation"
+  },
+  "speaker": {
+    "id": 0,
+    "name": "korean_speaker_001",
+    "gender": "neutral",
+    "age": "adult"
+  },
+  "phonemes": {
+    "language": "ko",
+    "set": "korean_basic"
+  },
+  "training_info": {
+    "created": "2025-08-17T12:51:11.229602",
+    "epochs": "N/A (gTTS-based)",
+    "framework": "gTTS + Piper-compatible"
+  }
+}

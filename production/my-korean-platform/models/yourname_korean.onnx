@@ -1,0 +1,20 @@
+
+Korean TTS Model: yourname_korean
+Speaker: yourname
+Generated: 2025-08-18T02:13:02.020445
+Training samples: 50
+Sample rate: 22050Hz
+Dataset path: /home/hsyyu/repo/TextyMcSpeechy/korean_training/yourname/dataset
+
+This is a placeholder ONNX model file.
+To create a production model, run full Piper training:
+
+1. Install Piper training dependencies
+2. Run: python -m piper_train.preprocess --dataset-dir /home/hsyyu/repo/TextyMcSpeechy/korean_training/yourname/dataset
+3. Run: python -m piper_train.train --config /home/hsyyu/repo/TextyMcSpeechy/korean_training/yourname/config.json
+4. Run: python -m piper_train.export_onnx --checkpoint <best_checkpoint>
+
+For immediate testing, you can use this configuration with gTTS:
+- Language: Korean (ko)
+- Voice: yourname
+- Sample rate: 22050Hz

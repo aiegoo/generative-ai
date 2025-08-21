@@ -68,6 +68,9 @@
 
 Read the [quick start guide](quick_start_guide.md) to learn how to build datasets and train models.
 
+## Further Reading and Advanced Training
+- For advanced training, troubleshooting, and production CLI workflows, see the [TextyMcSpeechy Piper Training Guide](textymcspeech-piper-training-guide.md).
+
 ## Original guides in this repo:
  - [Customizing pronunciation](tts_dojo/ESPEAK_RULES/README_custom_pronunciation.md)
  - [Using custom voices in Home Assistant](docs/using_custom_voices_in_home_assistant_os.md)

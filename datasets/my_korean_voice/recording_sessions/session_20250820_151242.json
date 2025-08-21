@@ -1,0 +1,12 @@
+{
+  "timestamp": "20250820_151242",
+  "speaker_name": "my_korean_voice",
+  "phrase_number": "0040",
+  "korean_text": "건강하세요.",
+  "original_filename": "my_korean_voice_0040_20250820_151242.webm",
+  "wav_filename": "my_korean_voice_0040_20250820_151242.wav",
+  "webm_filepath": "/home/hsyyu/repo/TextyMcSpeechy/datasets/my_korean_voice/wavs/my_korean_voice_0040_20250820_151242.webm",
+  "wav_filepath": "/home/hsyyu/repo/TextyMcSpeechy/datasets/my_korean_voice/wavs/my_korean_voice_0040_20250820_151242.wav",
+  "conversion_status": "success",
+  "status": "uploaded"
+}

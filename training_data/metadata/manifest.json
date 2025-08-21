@@ -1,0 +1,17 @@
+{
+    "dataset_name": "Korean Multi-Speaker TTS Dataset",
+    "created_date": "Sun Aug 17 12:26:31 PM KST 2025",
+    "total_speakers": 1,
+    "total_files": 50,
+    "language": "Korean",
+    "format": {
+        "sample_rate": 22050,
+        "channels": 1,
+        "bit_depth": 16,
+        "format": "PCM WAV"
+    },
+    "speakers": [
+        "speaker_001_yourname"
+    ],
+    "training_ready": true
+}

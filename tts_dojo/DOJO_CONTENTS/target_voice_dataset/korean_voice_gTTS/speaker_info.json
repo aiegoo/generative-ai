@@ -1,0 +1,37 @@
+{
+    "speaker_id": "speaker_001_yourname",
+    "speaker_name": "Your Name",
+    "language": "Korean (한국어)",
+    "gender": "specify_your_gender",
+    "age_range": "specify_your_age_range",
+    "accent": "Seoul Standard / Regional (specify)",
+    "recording_environment": {
+        "microphone": "specify_microphone_model",
+        "room_type": "bedroom/office/studio",
+        "noise_level": "quiet/moderate/noisy",
+        "recording_software": "Audacity/OBS/other"
+    },
+    "recording_sessions": {
+        "target_phrases": 50,
+        "completed_phrases": 0,
+        "total_duration_minutes": 0,
+        "session_dates": [],
+        "notes": "Add any recording notes here"
+    },
+    "voice_characteristics": {
+        "speaking_pace": "normal/slow/fast",
+        "vocal_energy": "calm/energetic/moderate",
+        "formality_level": "casual/formal/mixed",
+        "pronunciation_style": "clear/natural/emphasized"
+    },
+    "technical_specs": {
+        "sample_rate": "22050Hz",
+        "bit_depth": "16-bit",
+        "channels": "mono",
+        "format": "PCM WAV",
+        "target_duration_per_clip": "5-10 seconds"
+    },
+    "created_date": "2025-08-17",
+    "last_updated": "2025-08-17",
+    "version": "1.0"
+}

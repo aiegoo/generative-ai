@@ -1,0 +1,20 @@
+INFO:     Started server process [14677]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8210 (Press CTRL+C to quit)
+INFO:     Started server process [15912]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8214 (Press CTRL+C to quit)
+WARNING:  Invalid HTTP request received.
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [15912]
+🎤 Starting Korean Voice Selection API...
+🌐 Voice interface will be available at: http://localhost:8210/voice
+📋 API endpoints:
+   - GET /voices - List available voices
+   - GET /generate?voice=yourname&text=안녕하세요 - Generate TTS
+   - GET /voice - Voice selection interface
+INFO:     127.0.0.1:60284 - "GET / HTTP/1.1" 200 OK

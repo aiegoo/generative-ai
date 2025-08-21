@@ -1,0 +1,12 @@
+{
+  "timestamp": "20250820_151311",
+  "speaker_name": "my_korean_voice",
+  "phrase_number": "0043",
+  "korean_text": "즐거운 추석 보내세요.",
+  "original_filename": "my_korean_voice_0043_20250820_151311.webm",
+  "wav_filename": "my_korean_voice_0043_20250820_151311.wav",
+  "webm_filepath": "/home/hsyyu/repo/TextyMcSpeechy/datasets/my_korean_voice/wavs/my_korean_voice_0043_20250820_151311.webm",
+  "wav_filepath": "/home/hsyyu/repo/TextyMcSpeechy/datasets/my_korean_voice/wavs/my_korean_voice_0043_20250820_151311.wav",
+  "conversion_status": "success",
+  "status": "uploaded"
+}

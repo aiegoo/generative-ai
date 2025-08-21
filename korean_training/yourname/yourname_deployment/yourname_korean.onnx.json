@@ -1,0 +1,40 @@
+{
+  "audio": {
+    "sample_rate": 22050,
+    "quality": "high"
+  },
+  "dataset": "yourname",
+  "espeak": {
+    "voice": "ko"
+  },
+  "inference": {
+    "noise_scale": 0.667,
+    "length_scale": 1.0,
+    "noise_w": 0.8
+  },
+  "key": "yourname_korean",
+  "language": {
+    "code": "ko",
+    "family": "ko",
+    "region": "KR",
+    "name_native": "한국어",
+    "name_english": "Korean",
+    "country_english": "South Korea"
+  },
+  "model_card": {
+    "language": "ko",
+    "dataset": "yourname",
+    "description": "Korean TTS model from 50 verified recordings",
+    "license": "MIT",
+    "training": {
+      "epochs": 1000,
+      "samples": 50,
+      "sample_rate": 22050,
+      "created": "2025-08-18T02:13:02.020292"
+    }
+  },
+  "num_speakers": 1,
+  "speaker_id_map": {
+    "yourname": 0
+  }
+}

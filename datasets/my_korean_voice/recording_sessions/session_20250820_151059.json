@@ -1,0 +1,12 @@
+{
+  "timestamp": "20250820_151059",
+  "speaker_name": "my_korean_voice",
+  "phrase_number": "0029",
+  "korean_text": "괜찮아요.",
+  "original_filename": "my_korean_voice_0029_20250820_151059.webm",
+  "wav_filename": "my_korean_voice_0029_20250820_151059.wav",
+  "webm_filepath": "/home/hsyyu/repo/TextyMcSpeechy/datasets/my_korean_voice/wavs/my_korean_voice_0029_20250820_151059.webm",
+  "wav_filepath": "/home/hsyyu/repo/TextyMcSpeechy/datasets/my_korean_voice/wavs/my_korean_voice_0029_20250820_151059.wav",
+  "conversion_status": "success",
+  "status": "uploaded"
+}

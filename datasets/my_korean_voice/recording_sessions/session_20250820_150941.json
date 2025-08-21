@@ -1,0 +1,12 @@
+{
+  "timestamp": "20250820_150941",
+  "speaker_name": "my_korean_voice",
+  "phrase_number": "0019",
+  "korean_text": "다시 한 번 말씀해 주세요.",
+  "original_filename": "my_korean_voice_0019_20250820_150941.webm",
+  "wav_filename": "my_korean_voice_0019_20250820_150941.wav",
+  "webm_filepath": "/home/hsyyu/repo/TextyMcSpeechy/datasets/my_korean_voice/wavs/my_korean_voice_0019_20250820_150941.webm",
+  "wav_filepath": "/home/hsyyu/repo/TextyMcSpeechy/datasets/my_korean_voice/wavs/my_korean_voice_0019_20250820_150941.wav",
+  "conversion_status": "success",
+  "status": "uploaded"
+}

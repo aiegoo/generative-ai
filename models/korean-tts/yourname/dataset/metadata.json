@@ -1,0 +1,506 @@
+[
+  {
+    "filename": "0001.wav",
+    "korean_text": "테스트",
+    "upload_time": "2025-08-18T00:14:08.654952",
+    "file_size": 16,
+    "original_filename": "test.wav",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0001.wav",
+    "korean_text": "안녕하세요.",
+    "upload_time": "2025-08-18T01:18:14.264274",
+    "file_size": 35903,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0001.wav",
+    "korean_text": "안녕하세요.",
+    "upload_time": "2025-08-18T01:19:16.718985",
+    "file_size": 35903,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0002.wav",
+    "korean_text": "오늘 날씨가 참 좋습니다.",
+    "upload_time": "2025-08-18T01:19:52.774070",
+    "file_size": 61019,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0003.wav",
+    "korean_text": "저는 한국어를 배우고 있습니다.",
+    "upload_time": "2025-08-18T01:19:59.302684",
+    "file_size": 52325,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0004.wav",
+    "korean_text": "커피 한 잔 주세요.",
+    "upload_time": "2025-08-18T01:20:03.856867",
+    "file_size": 35903,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0005.wav",
+    "korean_text": "학교에 갑니다.",
+    "upload_time": "2025-08-18T01:20:08.480607",
+    "file_size": 35903,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0006.wav",
+    "korean_text": "내일은 쉬는 날입니다.",
+    "upload_time": "2025-08-18T01:20:13.205243",
+    "file_size": 40733,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0007.wav",
+    "korean_text": "시간이 있으면 영화 보러 갈까요?",
+    "upload_time": "2025-08-18T01:20:18.321441",
+    "file_size": 47495,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0008.wav",
+    "korean_text": "서울은 아주 큰 도시입니다.",
+    "upload_time": "2025-08-18T01:20:23.188598",
+    "file_size": 42665,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0009.wav",
+    "korean_text": "저는 학생입니다.",
+    "upload_time": "2025-08-18T01:20:27.221604",
+    "file_size": 35903,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0010.wav",
+    "korean_text": "이 책은 재미있습니다.",
+    "upload_time": "2025-08-18T01:20:31.340824",
+    "file_size": 33971,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0001.wav",
+    "korean_text": "안녕하세요.",
+    "upload_time": "2025-08-18T01:21:50.291396",
+    "file_size": 50393,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0002.wav",
+    "korean_text": "오늘 날씨가 참 좋습니다.",
+    "upload_time": "2025-08-18T01:21:59.844465",
+    "file_size": 90965,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0003.wav",
+    "korean_text": "저는 한국어를 배우고 있습니다.",
+    "upload_time": "2025-08-18T01:22:07.718544",
+    "file_size": 87101,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0004.wav",
+    "korean_text": "커피 한 잔 주세요.",
+    "upload_time": "2025-08-18T01:22:14.541415",
+    "file_size": 65849,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0005.wav",
+    "korean_text": "학교에 갑니다.",
+    "upload_time": "2025-08-18T01:22:21.007468",
+    "file_size": 44597,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0006.wav",
+    "korean_text": "내일은 쉬는 날입니다.",
+    "upload_time": "2025-08-18T01:22:29.360043",
+    "file_size": 78407,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0007.wav",
+    "korean_text": "시간이 있으면 영화 보러 갈까요?",
+    "upload_time": "2025-08-18T01:22:37.323264",
+    "file_size": 80339,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0008.wav",
+    "korean_text": "서울은 아주 큰 도시입니다.",
+    "upload_time": "2025-08-18T01:22:44.951634",
+    "file_size": 90965,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0009.wav",
+    "korean_text": "저는 학생입니다.",
+    "upload_time": "2025-08-18T01:22:50.364362",
+    "file_size": 53291,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0010.wav",
+    "korean_text": "이 책은 재미있습니다.",
+    "upload_time": "2025-08-18T01:22:57.767879",
+    "file_size": 62951,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0011.wav",
+    "korean_text": "감사합니다.",
+    "upload_time": "2025-08-18T01:23:46.552688",
+    "file_size": 52325,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0012.wav",
+    "korean_text": "죄송합니다.",
+    "upload_time": "2025-08-18T01:23:52.791757",
+    "file_size": 64883,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0013.wav",
+    "korean_text": "괜찮아요.",
+    "upload_time": "2025-08-18T01:23:59.445217",
+    "file_size": 54257,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0014.wav",
+    "korean_text": "제 이름은 민수입니다.",
+    "upload_time": "2025-08-18T01:24:06.494666",
+    "file_size": 77441,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0015.wav",
+    "korean_text": "만나서 반갑습니다.",
+    "upload_time": "2025-08-18T01:24:14.333586",
+    "file_size": 73577,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0016.wav",
+    "korean_text": "어디서 왔어요?",
+    "upload_time": "2025-08-18T01:28:44.501831",
+    "file_size": 64883,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0017.wav",
+    "korean_text": "한국어가 어려워요.",
+    "upload_time": "2025-08-18T01:28:53.350907",
+    "file_size": 64883,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0018.wav",
+    "korean_text": "천천히 말해 주세요.",
+    "upload_time": "2025-08-18T01:29:00.513316",
+    "file_size": 73577,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0019.wav",
+    "korean_text": "다시 한 번 말씀해 주세요.",
+    "upload_time": "2025-08-18T01:29:08.799919",
+    "file_size": 85169,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0020.wav",
+    "korean_text": "이해했어요.",
+    "upload_time": "2025-08-18T01:29:14.699049",
+    "file_size": 48461,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0021.wav",
+    "korean_text": "모르겠어요.",
+    "upload_time": "2025-08-18T01:29:21.274538",
+    "file_size": 46529,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0022.wav",
+    "korean_text": "도와주세요.",
+    "upload_time": "2025-08-18T01:29:28.576189",
+    "file_size": 57155,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0023.wav",
+    "korean_text": "얼마예요?",
+    "upload_time": "2025-08-18T01:29:33.728478",
+    "file_size": 47495,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0024.wav",
+    "korean_text": "어디에 있어요?",
+    "upload_time": "2025-08-18T01:29:38.898305",
+    "file_size": 43631,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0025.wav",
+    "korean_text": "지금 몇 시예요?",
+    "upload_time": "2025-08-18T01:29:44.797436",
+    "file_size": 51359,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0026.wav",
+    "korean_text": "배가 고파요.",
+    "upload_time": "2025-08-18T01:29:50.556531",
+    "file_size": 55223,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0027.wav",
+    "korean_text": "목이 말라요.",
+    "upload_time": "2025-08-18T01:29:56.826485",
+    "file_size": 54257,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0028.wav",
+    "korean_text": "피곤해요.",
+    "upload_time": "2025-08-18T01:30:03.479354",
+    "file_size": 50393,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0029.wav",
+    "korean_text": "괜찮아요.",
+    "upload_time": "2025-08-18T01:30:08.870843",
+    "file_size": 52325,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0030.wav",
+    "korean_text": "미안해요.",
+    "upload_time": "2025-08-18T01:30:16.348096",
+    "file_size": 43631,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0031.wav",
+    "korean_text": "실례합니다.",
+    "upload_time": "2025-08-18T01:30:23.778388",
+    "file_size": 70679,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0032.wav",
+    "korean_text": "잠깐만요.",
+    "upload_time": "2025-08-18T01:30:29.104242",
+    "file_size": 43631,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0033.wav",
+    "korean_text": "조금만 기다려 주세요.",
+    "upload_time": "2025-08-18T01:30:36.047815",
+    "file_size": 63917,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0034.wav",
+    "korean_text": "여기서 기다릴게요.",
+    "upload_time": "2025-08-18T01:30:43.320717",
+    "file_size": 67781,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0035.wav",
+    "korean_text": "나중에 봐요.",
+    "upload_time": "2025-08-18T01:30:49.114197",
+    "file_size": 50393,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0036.wav",
+    "korean_text": "안녕히 가세요.",
+    "upload_time": "2025-08-18T01:30:54.528051",
+    "file_size": 43631,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0037.wav",
+    "korean_text": "안녕히 계세요.",
+    "upload_time": "2025-08-18T01:31:00.421322",
+    "file_size": 48461,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0038.wav",
+    "korean_text": "또 만나요.",
+    "upload_time": "2025-08-18T01:31:05.735327",
+    "file_size": 43631,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0039.wav",
+    "korean_text": "좋은 하루 보내세요.",
+    "upload_time": "2025-08-18T01:31:11.332467",
+    "file_size": 51359,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0040.wav",
+    "korean_text": "건강하세요.",
+    "upload_time": "2025-08-18T01:32:05.533487",
+    "file_size": 46529,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0041.wav",
+    "korean_text": "생일 축하해요.",
+    "upload_time": "2025-08-18T01:32:10.589724",
+    "file_size": 48461,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0042.wav",
+    "korean_text": "새해 복 많이 받으세요.",
+    "upload_time": "2025-08-18T01:32:18.460494",
+    "file_size": 81305,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0043.wav",
+    "korean_text": "즐거운 추석 보내세요.",
+    "upload_time": "2025-08-18T01:32:25.850998",
+    "file_size": 89999,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0043.wav",
+    "korean_text": "즐거운 추석 보내세요.",
+    "upload_time": "2025-08-18T01:32:31.838029",
+    "file_size": 57155,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0044.wav",
+    "korean_text": "메리 크리스마스.",
+    "upload_time": "2025-08-18T01:33:07.544944",
+    "file_size": 49427,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0045.wav",
+    "korean_text": "행복한 새해 되세요.",
+    "upload_time": "2025-08-18T01:33:13.198208",
+    "file_size": 44597,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0046.wav",
+    "korean_text": "사랑해요.",
+    "upload_time": "2025-08-18T01:33:17.951660",
+    "file_size": 43631,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0047.wav",
+    "korean_text": "고마워요.",
+    "upload_time": "2025-08-18T01:33:22.691790",
+    "file_size": 36869,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0048.wav",
+    "korean_text": "정말 감사합니다.",
+    "upload_time": "2025-08-18T01:33:28.143512",
+    "file_size": 50393,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0049.wav",
+    "korean_text": "천만에요.",
+    "upload_time": "2025-08-18T01:33:33.641175",
+    "file_size": 43631,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  },
+  {
+    "filename": "0050.wav",
+    "korean_text": "한국 음식이 맛있어요.",
+    "upload_time": "2025-08-18T01:33:41.559476",
+    "file_size": 59087,
+    "original_filename": "recording.webm",
+    "speaker_name": "my_korean_voice"
+  }
+]
